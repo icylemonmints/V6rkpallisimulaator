@@ -39,6 +39,7 @@ class RectangleWidget(QWidget):
         super().__init__()
         self.S = 50
         self.nihe = 0       # näitab, mitu korda on mängijad võrreldes algse asetusega edasi liikunud
+        self.valmisRünnakuks = True
         
         self.scene = QGraphicsScene(0, 0, 10*self.S, 10*self.S)   # koht, kus asuvad objektid
         self.view = QGraphicsView(self.scene)   # aken, mille kaudu kasutaja neid objekte näeb
@@ -156,8 +157,8 @@ class RectangleWidget(QWidget):
                 roll = "L"
             self.mangijad[i].silt.setText(roll)
        
-    def lõppasetus(self, mangija):
-        """Mängijad liiguvad mängimise asukohtadesse"""
+    def ründeasetus(self, mangija):
+        """Mängijad liiguvad rünnaku asukohtadesse"""
                
         #sidemängija, samasse kohta
         if mangija == self.mangijad[0]:
@@ -190,19 +191,66 @@ class RectangleWidget(QWidget):
             else:
                 lõppasukoht = (self.S*(0.5 + 2), self.S*(0.5 + 5))
         return lõppasukoht
-        
+
+    def blokiasetus(self, mangija):
+        """Mängijad liiguvad kaitse asukohtadesse"""
+                   
+        #sidemängija, sõltub ees-/tagaliinist
+        if mangija == self.mangijad[0]:
+            if asetused[(0 + self.nihe) % 6 + 1] in eesliin:
+                lõppasukoht = (self.S*(0.5 + 7), self.S*(0.5 + 1))
+            else:
+                lõppasukoht = (self.S*(0.5 + 8), self.S*(0.5 + 5.5))
+        #ESIMENE NURGARÜNDAJA, sõltub ees-/tagaliinist
+        elif mangija == self.mangijad[1]:
+            if asetused[(1 + self.nihe) % 6 + 1] in eesliin:
+                lõppasukoht = (self.S*(0.5 + 2.5), self.S*(0.5 + 1))
+            else:
+                lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 7))
+        #ESIMENE TEMPORÜNDAJA, sõltub ees-/tagaliinist
+        elif mangija == self.mangijad[2]:
+            if asetused[(2 + self.nihe) % 6 + 1] in eesliin:
+                lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 1))
+            else:
+                lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 5.5))
+        #DIAGONAALRÜNDAJA, sõltub ees-/tagaliinist
+        elif mangija == self.mangijad[3]:
+            if asetused[(3 + self.nihe) % 6 + 1] in eesliin:
+                lõppasukoht = (self.S*(0.5 + 7), self.S*(0.5 + 1))
+            else:
+                lõppasukoht = (self.S*(0.5 + 8), self.S*(0.5 + 5.5))
+        #TEINE NURGARÜNDAJA, sõltub ees-/tagaliinist
+        elif mangija == self.mangijad[4]:
+            if asetused[(4 + self.nihe) % 6 + 1] in eesliin:
+                lõppasukoht = (self.S*(0.5 + 2.5), self.S*(0.5 + 1))
+            else:
+                lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 7))
+        #TEINE TEMPORÜNDAJA, sõltub ees-/tagaliinist
+        elif mangija == self.mangijad[5]:
+            if asetused[(5 + self.nihe) % 6 + 1] in eesliin:
+                lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 1))
+            else:
+                lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 5.5))
+        return lõppasukoht
     
     def animatsiooni_näitamine(self):
         self.animatsioonid = QParallelAnimationGroup(self)
+        valmisRünnakuks = self.valmisRünnakuks
         for mangija in self.mangijad:
             self.animatsioon = QVariantAnimation(self)
-            x, y = self.lõppasetus(mangija)
+            if valmisRünnakuks:
+                x, y = self.ründeasetus(mangija)
+            else:
+                x, y = self.blokiasetus(mangija)
             self.animatsioon.setStartValue(mangija.pos())
             self.animatsioon.setEndValue(QPointF(x, y))
             self.animatsioon.setDuration(2000)
             self.animatsioonid.addAnimation(self.animatsioon)
             self.animatsioon.valueChanged.connect(lambda pos, m=mangija: m.setPos(pos))
-        self.animatsioonid.start()     
+        self.animatsioonid.start()
+
+        self.valmisRünnakuks = not self.valmisRünnakuks
+        print("Liikusin")
         
 class controls(QWidget):
     """Loob akna juhtnuppude näitamiseks.
@@ -211,7 +259,7 @@ class controls(QWidget):
     """
     edasi = Signal()
     tagasi = Signal()
-    vastuvottu = Signal()
+    vastuvõttu = Signal()
     animeerimine = Signal()
     
     def __init__(self):
@@ -223,16 +271,16 @@ class controls(QWidget):
         self.roteeru_tagasi = QPushButton("Rotatsioon tagasi")
         self.roteeru_tagasi.clicked.connect(self.tagasi)
 
-        self.vastuvott = QPushButton("Vastuvõtu asendisse")
-        self.vastuvott.clicked.connect(self.vastuvottu)
+        self.vastuvõtunupp = QPushButton("Vastuvõtu asendisse")
+        self.vastuvõtunupp.clicked.connect(self.vastuvõttu)
 
-        self.animeerimisnupp = QPushButton("Mängi")
-        self.animeerimisnupp.clicked.connect(self.animeerimine.emit)
+        self.animeerimisnupp = QPushButton("Liigu edasi")
+        self.animeerimisnupp.clicked.connect(self.animeerimine)
 
         layout = QVBoxLayout()
         layout.addWidget(self.roteeru_edasi)
         layout.addWidget(self.roteeru_tagasi)
-        layout.addWidget(self.vastuvott)
+        layout.addWidget(self.vastuvõtunupp)
         layout.addWidget(self.animeerimisnupp)
         self.setLayout(layout)
 
@@ -249,7 +297,7 @@ class MainWindow(QMainWindow):
 
         self.juhtimine.edasi.connect(lambda: self.valjak.roteeru(1))
         self.juhtimine.tagasi.connect(lambda: self.valjak.roteeru(-1))
-        self.juhtimine.vastuvottu.connect(self.valjak.vastuvotu_asendisse)
+        self.juhtimine.vastuvõttu.connect(self.valjak.vastuvotu_asendisse)
         self.juhtimine.animeerimine.connect(self.valjak.animatsiooni_näitamine)
         näidatav_widget = QWidget()
         layout = QHBoxLayout(näidatav_widget)

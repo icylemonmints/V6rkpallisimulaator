@@ -54,3 +54,9 @@ i = self.mangijad.index(mangija)
                 lõppasukoht = (1, 6)
         return lõppasukoht
 """
+
+"""
+pmst panen tingimuse roteeruse ja asenditesse
+ilmselt panen muutmistingimused roteerusse (rünnakuvalmis) ja liigusse (pole rünnakuvalmis)
+ja nende järgi otsustab kumma funktsiooniga lõppkoordinaadid võtta
+"""
