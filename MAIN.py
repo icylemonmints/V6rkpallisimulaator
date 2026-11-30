@@ -12,7 +12,7 @@ from PySide6.QtWidgets import (
     QGraphicsScene, QGraphicsView,
     QGraphicsRectItem, QGraphicsLineItem, QGraphicsEllipseItem, QGraphicsSimpleTextItem,
     QHBoxLayout, QVBoxLayout,
-    QWidget, QPushButton
+    QWidget, QPushButton, QMessageBox
 )
 from PySide6.QtGui import QBrush, QPen, QColor
 from PySide6.QtCore import (
@@ -197,7 +197,7 @@ class RectangleWidget(QWidget):
                    
         #sidemängija, sõltub ees-/tagaliinist
         if mangija == self.mangijad[0]:
-            if asetused[(0 + self.nihe) % 6 + 1] in eesliin:
+            if asetused[(0 + self.nihe) % 6 + 1] not in eesliin:
                 lõppasukoht = (self.S*(0.5 + 7), self.S*(0.5 + 1))
             else:
                 lõppasukoht = (self.S*(0.5 + 8), self.S*(0.5 + 5.5))
@@ -221,7 +221,7 @@ class RectangleWidget(QWidget):
                 lõppasukoht = (self.S*(0.5 + 8), self.S*(0.5 + 5.5))
         #TEINE NURGARÜNDAJA, sõltub ees-/tagaliinist
         elif mangija == self.mangijad[4]:
-            if asetused[(4 + self.nihe) % 6 + 1] in eesliin:
+            if asetused[(4 + self.nihe) % 6 + 1] not in eesliin:
                 lõppasukoht = (self.S*(0.5 + 2.5), self.S*(0.5 + 1))
             else:
                 lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 7))
@@ -307,11 +307,18 @@ class MainWindow(QMainWindow):
         layout.addStretch(1)
         self.setCentralWidget(näidatav_widget)
 
+    def sissejuhatus(self):
+        tekstikast = QMessageBox(self)
+        tekstikast.setWindowTitle("Tervitus")
+        tekstikast.setText("Heii!!\n\nSiin on võrkpallimängu mudel, mida saad õpieesmärkidel kasutada.\n\nSaad nuppudega soovitud vastuvõtu asetusi vaadata ning 'liigu edasi' nupuga sealt rünnakut ja blokki vaadata.")
+        tekstikast.exec()
+
 def main():
     """Põhiprogramm, mis käivitab rakenduse."""
     app = QApplication(sys.argv)
     window = MainWindow()
     window.show()
+    window.sissejuhatus()
     sys.exit(app.exec())
 
 if __name__ == "__main__": 
