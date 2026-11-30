@@ -284,6 +284,23 @@ class controls(QWidget):
         layout.addWidget(self.animeerimisnupp)
         self.setLayout(layout)
 
+class Selgitused(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.stseen = QGraphicsScene()
+        self.vaade = QGraphicsView()
+
+        kast = QGraphicsRectItem(10, 10, 20, 80)
+        kast.setBrush(QBrush(QColor("#FFFFFFA9")))
+        kast.setPen(QPen(Qt.PenStyle.NoPen))
+                            
+        selgitus = QGraphicsSimpleTextItem(kast)     # tekst on ringi alamobjekt, seega käib ringiga kaasas
+        selgitus.setText("Mulamula")
+        kast = selgitus.boundingRect()     # teksti ümber tekib mõtteline ristkülik, muutuja "kast" kirjeldab selle mõõtmeid ja koordinaate ringi suhtes
+        selgitus.setPos(-kast.width() / 2, -kast.height() / 2)     # seab mõttelise kasti ülemise vasaku nurga koordinaadid nii, et tekst ise jääks ringi keskele
+
+        self.stseen.addItem(kast)
+
 class MainWindow(QMainWindow):
     """Loob akna, et näha väljakut, mängijaid ja nuppe, mis on eelnevalt defineeritud."""
     
@@ -294,20 +311,28 @@ class MainWindow(QMainWindow):
         self.valjak = RectangleWidget()  
         self.juhtimine = controls()
         self.juhtimine.setFixedWidth(200)
+        self.selgitused = Selgitused()
 
         self.juhtimine.edasi.connect(lambda: self.valjak.roteeru(1))
         self.juhtimine.tagasi.connect(lambda: self.valjak.roteeru(-1))
         self.juhtimine.vastuvõttu.connect(self.valjak.vastuvotu_asendisse)
         self.juhtimine.animeerimine.connect(self.valjak.animatsiooni_näitamine)
+
+        alam_widget = QWidget()
+        layout1 = QVBoxLayout(alam_widget)
+        layout1.addWidget(self.juhtimine)
+        layout1.addWidget(self.selgitused)
+
         näidatav_widget = QWidget()
         layout = QHBoxLayout(näidatav_widget)
         layout.addStretch(1)
         layout.addWidget(self.valjak)
-        layout.addWidget(self.juhtimine)
+        layout.addWidget(alam_widget)
         layout.addStretch(1)
         self.setCentralWidget(näidatav_widget)
 
     def sissejuhatus(self):
+        """Tervituskast mudeli avamisel"""
         tekstikast = QMessageBox(self)
         tekstikast.setWindowTitle("Tervitus")
         tekstikast.setText("Heii!!\n\nSiin on võrkpallimängu mudel, mida saad õpieesmärkidel kasutada.\n\nSaad nuppudega soovitud vastuvõtu asetusi vaadata ning 'liigu edasi' nupuga sealt rünnakut ja blokki vaadata.")
