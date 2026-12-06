@@ -26,6 +26,15 @@ asetused = {
 }
 eesliin = [asetused[4], asetused[3], asetused[2]]
 tagaliin = [asetused[5], asetused[6], asetused[1]]
+
+# vastuvõtu asendid sõltuvalt süsteemi nihkest
+vastuvotu_asendid = [[(8.2, 5.5), (7, 5), (4.5, 2), (1, 3), (2, 6), (4.5, 7)], 
+                     [(4.8, 2), (7.5, 6), (7, 3), (6, 1), (1.5, 5), (4.2, 7.5)],
+                     [(1.5, 2.8), (4, 7), (6, 6.5), (8, 5), (2, 5), (1, 1)],
+                     [(1, 1), (3, 6.2), (6, 6.5), (8, 5), (2, 4), (1.5, 2.5)],
+                     [(6, 1.5), (1.5, 4), (3, 6.5), (5, 7.2), (7.5, 6), (8, 3)],
+                     [(7, 2), (1.8, 5.5), (1, 2), (3, 8), (4.5, 6), (7.5, 6)]]
+
 rollid = ["S", "N", "T", "D", "N", "T"]
 # S - sidemängija
 # N - nurgaründaja
@@ -114,51 +123,11 @@ class RectangleWidget(QWidget):
 
     def vastuvotu_asendisse(self):
         """Mängijad on servi vastu võttes strateegiliselt õigete kohtade peal, samal ajal lähtudes võrkpalli reeglitest."""
-        match self.nihe:
-            case 0:
-                self.mangijad[0].setPos(self.S*(0.5 + 8.2), self.S*(0.5 + 5.5))
-                self.mangijad[1].setPos(self.S*(0.5 + 7), self.S*(0.5 + 5))
-                self.mangijad[2].setPos(self.S*(0.5 + 4.5), self.S*(0.5 + 2))
-                self.mangijad[3].setPos(self.S*(0.5 + 1), self.S*(0.5 + 3))
-                self.mangijad[4].setPos(self.S*(0.5 + 2), self.S*(0.5 + 6))
-                self.mangijad[5].setPos(self.S*(0.5 + 4.5), self.S*(0.5 + 7))
-            case 1:
-                self.mangijad[0].setPos(self.S*(0.5 + 4.8), self.S*(0.5 + 2))
-                self.mangijad[1].setPos(self.S*(0.5 + 7.5), self.S*(0.5 + 6))
-                self.mangijad[2].setPos(self.S*(0.5 + 7), self.S*(0.5 + 3))
-                self.mangijad[3].setPos(self.S*(0.5 + 6), self.S*(0.5 + 1))
-                self.mangijad[4].setPos(self.S*(0.5 + 1.5), self.S*(0.5 + 5))
-                self.mangijad[5].setPos(self.S*(0.5 + 4.2), self.S*(0.5 + 7.5))
-            case 2:
-                self.mangijad[0].setPos(self.S*(0.5 + 1.5), self.S*(0.5 + 2.8))
-                self.mangijad[1].setPos(self.S*(0.5 + 4), self.S*(0.5 + 7))
-                self.mangijad[2].setPos(self.S*(0.5 + 6), self.S*(0.5 + 6.5))
-                self.mangijad[3].setPos(self.S*(0.5 + 8), self.S*(0.5 + 5))
-                self.mangijad[4].setPos(self.S*(0.5 + 2), self.S*(0.5 + 5))
-                self.mangijad[5].setPos(self.S*(0.5 + 1), self.S*(0.5 + 1))
-            case 3:
-                self.mangijad[0].setPos(self.S*(0.5 + 1), self.S*(0.5 + 1))
-                self.mangijad[1].setPos(self.S*(0.5 + 3), self.S*(0.5 + 6.2))
-                self.mangijad[2].setPos(self.S*(0.5 + 6), self.S*(0.5 + 6.5))
-                self.mangijad[3].setPos(self.S*(0.5 + 8), self.S*(0.5 + 5))
-                self.mangijad[4].setPos(self.S*(0.5 + 2), self.S*(0.5 + 4))
-                self.mangijad[5].setPos(self.S*(0.5 + 1.5), self.S*(0.5 + 2.5))
-            case 4:
-                self.mangijad[0].setPos(self.S*(0.5 + 4.5), self.S*(0.5 + 2))
-                self.mangijad[1].setPos(self.S*(0.5 + 1.5), self.S*(0.5 + 4))
-                self.mangijad[2].setPos(self.S*(0.5 + 3), self.S*(0.5 + 6.5))
-                self.mangijad[3].setPos(self.S*(0.5 + 5), self.S*(0.5 + 7.2))
-                self.mangijad[4].setPos(self.S*(0.5 + 7.5), self.S*(0.5 + 6))
-                self.mangijad[5].setPos(self.S*(0.5 + 8), self.S*(0.5 + 3))
-            case 5:
-                self.mangijad[0].setPos(self.S*(0.5 + 7), self.S*(0.5 + 2))
-                self.mangijad[1].setPos(self.S*(0.5 + 1.8), self.S*(0.5 + 5.5))
-                self.mangijad[2].setPos(self.S*(0.5 + 1), self.S*(0.5 + 2))
-                self.mangijad[3].setPos(self.S*(0.5 + 3), self.S*(0.5 + 8))
-                self.mangijad[4].setPos(self.S*(0.5 + 4.5), self.S*(0.5 + 6))
-                self.mangijad[5].setPos(self.S*(0.5 + 7.5), self.S*(0.5 + 6))
-        
+        koordinaadid = vastuvotu_asendid[self.nihe]
         for i in range(6):
+            x, y = koordinaadid[i]
+            self.mangijad[i].setPos(self.S*(0.5 + x), self.S*(0.5 + y))
+            
             koht = (i + 6 - self.nihe) % 6 + 1
             self.kontrolli_libero(i, koht, (1, 5, 6))
        
