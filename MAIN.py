@@ -54,7 +54,6 @@ class RectangleWidget(QWidget):
         self.scene = QGraphicsScene(0, 0, 10*self.S, 10*self.S)   # koht, kus asuvad objektid
         self.view = QGraphicsView(self.scene)   # aken, mille kaudu kasutaja neid objekte näeb
         self.view.setFixedSize(10*self.S + 2*self.S, 10*self.S + 2*self.S)
-        self.view.setBackgroundBrush(QBrush(QColor("#000000"))) 
         
         # väljaku loomine
         self.plats = QGraphicsRectItem(0.5*self.S, 0.5*self.S, 9*self.S, 9*self.S)
@@ -268,6 +267,7 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Võrkpallirotatsioonide simulaator")
+        self.setPalette(QPalette(QColor("#FFFFFF")))
 
         self.valjak = RectangleWidget()  
         self.juhtimine = controls()
