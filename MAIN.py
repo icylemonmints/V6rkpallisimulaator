@@ -289,16 +289,18 @@ class Selgitused(QWidget):
         super().__init__()
         self.stseen = QGraphicsScene()
         self.vaade = QGraphicsView()
-        self.vaade.setScene = self.stseen
+        self.vaade.setScene(self.stseen)
 
-        kast = QGraphicsRectItem(10, 10, 20, 80)
-        kast.setBrush(QBrush(QColor("#FFFFFFA9")))
+        kast = QGraphicsRectItem(10, 10, 178, 275)
+        kast.setBrush(QBrush(QColor("#D6D6D6")))
         kast.setPen(QPen(Qt.PenStyle.NoPen))
                             
         selgitus = QGraphicsSimpleTextItem(kast)     # tekst on ringi alamobjekt, seega käib ringiga kaasas
         selgitus.setText("Mulamula")
+        selgitus.setBrush(QBrush(QColor("black")))
         ümbris = selgitus.boundingRect()     # teksti ümber tekib mõtteline ristkülik, muutuja "kast" kirjeldab selle mõõtmeid ja koordinaate ringi suhtes
-        selgitus.setPos(ümbris.width() / 2, ümbris.height() / 2)     # seab mõttelise kasti ülemise vasaku nurga koordinaadid nii, et tekst ise jääks ringi keskele
+
+        selgitus.setPos(20,20)     # seab mõttelise kasti ülemise vasaku nurga koordinaadid nii, et tekst ise jääks ringi keskele
 
         self.stseen.addItem(kast)
         layout = QHBoxLayout(self)
