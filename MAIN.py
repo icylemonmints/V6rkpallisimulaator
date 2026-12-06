@@ -244,15 +244,19 @@ class controls(QWidget):
 
         self.roteeru_edasi = QPushButton("Rotatsioon edasi")
         self.roteeru_edasi.clicked.connect(self.edasi)
+        self.roteeru_edasi.setStyleSheet("background-color: #E1DEFF; color: black;")
 
         self.roteeru_tagasi = QPushButton("Rotatsioon tagasi")
         self.roteeru_tagasi.clicked.connect(self.tagasi)
+        self.roteeru_tagasi.setStyleSheet("background-color: #E1DEFF; color: black;")
 
         self.vastuvõtunupp = QPushButton("Vastuvõtu asendisse")
         self.vastuvõtunupp.clicked.connect(self.vastuvõttu)
+        self.vastuvõtunupp.setStyleSheet("background-color: #D9FAFF; color: black;")
 
         self.animeerimisnupp = QPushButton("Liigu edasi")
         self.animeerimisnupp.clicked.connect(self.animeerimine)
+        self.animeerimisnupp.setStyleSheet("background-color: #DAFFD9; color: black;")
 
         layout = QVBoxLayout()
         layout.addWidget(self.roteeru_edasi)
