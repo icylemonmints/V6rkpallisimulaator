@@ -15,7 +15,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout, QVBoxLayout,
     QWidget, QPushButton, QMessageBox
 )
-from PySide6.QtGui import QBrush, QPen, QColor, QFont
+from PySide6.QtGui import QBrush, QPen, QColor, QFont, QPalette
 from PySide6.QtCore import (
     QParallelAnimationGroup, QPointF, QVariantAnimation, Qt, Signal
 )
@@ -288,12 +288,19 @@ class MainWindow(QMainWindow):
     def sissejuhatus(self):
         tekstikast = QMessageBox(self)
         tekstikast.setWindowTitle("Tervitus")
-        tekstikast.setText("Heii!!\n\nSiin on võrkpallimängu mudel, mida saad õpieesmärkidel kasutada.\n\nSaad nuppudega soovitud vastuvõtu asetusi vaadata ning 'liigu edasi' nupuga sealt rünnakut ja blokki vaadata.")
+        tekstikast.setText("Heii!!\n\n" \
+                            "Siin on võrkpallimängu mudel, mida saad õpieesmärkidel kasutada.\n\n" \
+                            "Saad nuppudega soovitud vastuvõtu asetusi vaadata ning 'liigu edasi' nupuga sealt rünnakut ja blokki vaadata.")
+        varvid = QPalette()
+        varvid.setColor(QPalette.Window, QColor("#765AF0"))
+        varvid.setColor(QPalette.WindowText, QColor("#FFFFFF"))
+        tekstikast.setPalette(varvid)
         tekstikast.exec()
 
 def main():
     """Põhiprogramm, mis käivitab rakenduse."""
     app = QApplication(sys.argv)
+    app.setFont(QFont("Calibri"))
     window = MainWindow()
     window.show()
     window.sissejuhatus()
