@@ -301,13 +301,12 @@ class Selgitused(QWidget):
         kast.setBrush(QBrush(QColor("#D6D6D6")))
         kast.setPen(QPen(Qt.PenStyle.NoPen))
                             
-        selgitus = QGraphicsTextItem()     # tekst on ringi alamobjekt, seega käib ringiga kaasas
+        selgitus = QGraphicsTextItem()     # luuakse tekstisisaldav objekt
         selgitus.setPlainText("Mulamula ja mulamula ja mulamula ja mulamula ja mulamula ja mulamula")
         selgitus.setDefaultTextColor(QColor("black"))
         selgitus.setTextWidth(148)
-        ümbris = selgitus.boundingRect()     # teksti ümber tekib mõtteline ristkülik, muutuja "kast" kirjeldab selle mõõtmeid ja koordinaate ringi suhtes
 
-        selgitus.setPos(13,11)     # seab mõttelise kasti ülemise vasaku nurga koordinaadid nii, et tekst ise jääks ringi keskele
+        selgitus.setPos(13,11)     # väärtustatakse koordinaadid, kuhu ta ilmuks
 
         self.stseen.addItem(kast)
         self.stseen.addItem(selgitus)
