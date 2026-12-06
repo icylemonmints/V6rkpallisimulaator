@@ -160,33 +160,37 @@ class RectangleWidget(QWidget):
     def ründeasetus(self, mangija):
         """Mängijad liiguvad rünnaku asukohtadesse"""
                
-        #sidemängija, samasse kohta
+        #sidemängija
         if mangija == self.mangijad[0]:
             lõppasukoht = (self.S*(0.5 + 6.5), self.S*(0.5 + 1))
         #ESIMENE NURGARÜNDAJA, sõltub ees-/tagaliinist
         elif mangija == self.mangijad[1]:
-            if asetused[(1 + self.nihe) % 6 + 1] in eesliin:
+            if asetused[(1 + 6 - self.nihe) % 6 + 1] in eesliin:
                 lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 3))
             else:
                 lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 7))
         #ESIMENE TEMPORÜNDAJA, sõltub ees-/tagaliinist
         elif mangija == self.mangijad[2]:
-            if asetused[(2 + self.nihe) % 6 + 1] in eesliin:
+            if asetused[(2 + 6 - self.nihe) % 6 + 1] in eesliin:
                 lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 3))
             else:
                 lõppasukoht = (self.S*(0.5 + 2), self.S*(0.5 + 6))
         #DIAGONAALRÜNDAJA, umbkaudu samasse kohta mõlemal juhul
         elif mangija == self.mangijad[3]:
-            lõppasukoht = (self.S*(0.5 + 8.4), self.S*(0.5 + 3))
+            if asetused[(3 + 6 - self.nihe) % 6 + 1] in eesliin:
+                lõppasukoht = (self.S*(0.5 + 8.4), self.S*(0.5 + 3))
+            else:
+                lõppasukoht = (self.S*(0.5 + 8.4), self.S*(0.5 + 4.5))
+            print(asetused[(3 + 6 - self.nihe) % 6 + 1] in eesliin)
         #TEINE NURGARÜNDAJA, sõltub ees-/tagaliinist
         elif mangija == self.mangijad[4]:
-            if asetused[(4 + self.nihe) % 6 + 1] in eesliin:
+            if asetused[(4 + 6 - self.nihe) % 6 + 1] in eesliin:
                 lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 3))
             else:
                 lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 8))
         #TEINE TEMPORÜNDAJA, sõltub ees-/tagaliinist
         elif mangija == self.mangijad[5]:
-            if asetused[(5 + self.nihe) % 6 + 1] in eesliin:
+            if asetused[(5 + 6 - self.nihe) % 6 + 1] in eesliin:
                 lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 3))
             else:
                 lõppasukoht = (self.S*(0.5 + 2), self.S*(0.5 + 5))
@@ -197,37 +201,37 @@ class RectangleWidget(QWidget):
                    
         #sidemängija, sõltub ees-/tagaliinist
         if mangija == self.mangijad[0]:
-            if asetused[(0 + self.nihe) % 6 + 1] not in eesliin:
+            if asetused[(6 - self.nihe) % 6 + 1] in eesliin:
                 lõppasukoht = (self.S*(0.5 + 7), self.S*(0.5 + 1))
             else:
                 lõppasukoht = (self.S*(0.5 + 8), self.S*(0.5 + 5.5))
         #ESIMENE NURGARÜNDAJA, sõltub ees-/tagaliinist
         elif mangija == self.mangijad[1]:
-            if asetused[(1 + self.nihe) % 6 + 1] in eesliin:
+            if asetused[(6 + 1 - self.nihe) % 6 + 1] in eesliin:
                 lõppasukoht = (self.S*(0.5 + 2.5), self.S*(0.5 + 1))
             else:
                 lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 7))
         #ESIMENE TEMPORÜNDAJA, sõltub ees-/tagaliinist
         elif mangija == self.mangijad[2]:
-            if asetused[(2 + self.nihe) % 6 + 1] in eesliin:
+            if asetused[(6 + 2 - self.nihe) % 6 + 1] in eesliin:
                 lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 1))
             else:
                 lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 5.5))
         #DIAGONAALRÜNDAJA, sõltub ees-/tagaliinist
         elif mangija == self.mangijad[3]:
-            if asetused[(3 + self.nihe) % 6 + 1] in eesliin:
+            if asetused[(6 + 3 - self.nihe) % 6 + 1] in eesliin:
                 lõppasukoht = (self.S*(0.5 + 7), self.S*(0.5 + 1))
             else:
                 lõppasukoht = (self.S*(0.5 + 8), self.S*(0.5 + 5.5))
         #TEINE NURGARÜNDAJA, sõltub ees-/tagaliinist
         elif mangija == self.mangijad[4]:
-            if asetused[(4 + self.nihe) % 6 + 1] not in eesliin:
+            if asetused[(6 + 4 - self.nihe) % 6 + 1] in eesliin:
                 lõppasukoht = (self.S*(0.5 + 2.5), self.S*(0.5 + 1))
             else:
                 lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 7))
         #TEINE TEMPORÜNDAJA, sõltub ees-/tagaliinist
         elif mangija == self.mangijad[5]:
-            if asetused[(5 + self.nihe) % 6 + 1] in eesliin:
+            if asetused[(6 + 5 - self.nihe) % 6 + 1] in eesliin:
                 lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 1))
             else:
                 lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 5.5))
@@ -250,7 +254,9 @@ class RectangleWidget(QWidget):
         self.animatsioonid.start()
 
         self.valmisRünnakuks = not self.valmisRünnakuks
-        print("Liikusin")
+        print("Calculated zone:", (3 - self.nihe) % 6 + 1)
+        print("Calculated coordinates:", asetused[(3 - self.nihe) % 6 + 1])
+        #print(f"{self.mangijad[3]} on positsioonil {asetused[(3 + self.nihe) % 6 + 1]}.")
         
 class controls(QWidget):
     """Loob akna juhtnuppude näitamiseks.
