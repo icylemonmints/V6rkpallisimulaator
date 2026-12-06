@@ -99,10 +99,18 @@ class RectangleWidget(QWidget):
             x, y = asetused[koht]        # mängija uuteks koordinaatideks saavad talle eelneva tsooni koordinaadid
             self.mangijad[i].setPos((0.5 + x)*self.S, (0.5 + y)*self.S)
 
-            roll = rollid[i]
-            if roll == "T" and (koht == 5 or koht == 6):
-                roll = "L"
-            self.mangijad[i].silt.setText(roll)
+            self.kontrolli_libero(i, koht, (5,6))
+
+    def kontrolli_libero(self, i, koht, tsoonid):
+        """Kui tempomängija on vahetunud tagaliinis libero vastu, muudetakse ringi värv ja tekst vastavaks"""
+        roll = rollid[i]
+        if roll == "T" and (koht in tsoonid):
+            roll = "L"
+            varv = "#A1EBFF"
+        else:
+            varv = "#FFFFFF"
+        self.mangijad[i].silt.setText(roll)
+        self.mangijad[i].setBrush(QBrush(QColor(varv)))
 
     def vastuvotu_asendisse(self):
         """Mängijad on servi vastu võttes strateegiliselt õigete kohtade peal, samal ajal lähtudes võrkpalli reeglitest."""
@@ -152,10 +160,7 @@ class RectangleWidget(QWidget):
         
         for i in range(6):
             koht = (i + 6 - self.nihe) % 6 + 1
-            roll = rollid[i]
-            if roll == "T" and (koht == 1 or koht == 6):
-                roll = "L"
-            self.mangijad[i].silt.setText(roll)
+            self.kontrolli_libero(i, koht, (1, 5, 6))
        
     def ründeasetus(self, mangija):
         """Mängijad liiguvad rünnaku asukohtadesse"""
@@ -250,7 +255,6 @@ class RectangleWidget(QWidget):
         self.animatsioonid.start()
 
         self.valmisRünnakuks = not self.valmisRünnakuks
-        print("Liikusin")
         
 class controls(QWidget):
     """Loob akna juhtnuppude näitamiseks.
