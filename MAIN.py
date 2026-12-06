@@ -289,6 +289,7 @@ class Selgitused(QWidget):
         super().__init__()
         self.stseen = QGraphicsScene()
         self.vaade = QGraphicsView()
+        self.vaade.setScene = self.stseen
 
         kast = QGraphicsRectItem(10, 10, 20, 80)
         kast.setBrush(QBrush(QColor("#FFFFFFA9")))
@@ -296,10 +297,12 @@ class Selgitused(QWidget):
                             
         selgitus = QGraphicsSimpleTextItem(kast)     # tekst on ringi alamobjekt, seega käib ringiga kaasas
         selgitus.setText("Mulamula")
-        kast = selgitus.boundingRect()     # teksti ümber tekib mõtteline ristkülik, muutuja "kast" kirjeldab selle mõõtmeid ja koordinaate ringi suhtes
-        selgitus.setPos(-kast.width() / 2, -kast.height() / 2)     # seab mõttelise kasti ülemise vasaku nurga koordinaadid nii, et tekst ise jääks ringi keskele
+        ümbris = selgitus.boundingRect()     # teksti ümber tekib mõtteline ristkülik, muutuja "kast" kirjeldab selle mõõtmeid ja koordinaate ringi suhtes
+        selgitus.setPos(ümbris.width() / 2, ümbris.height() / 2)     # seab mõttelise kasti ülemise vasaku nurga koordinaadid nii, et tekst ise jääks ringi keskele
 
         self.stseen.addItem(kast)
+        layout = QHBoxLayout(self)
+        layout.addWidget(self.vaade)
 
 class MainWindow(QMainWindow):
     """Loob akna, et näha väljakut, mängijaid ja nuppe, mis on eelnevalt defineeritud."""
@@ -312,6 +315,7 @@ class MainWindow(QMainWindow):
         self.juhtimine = controls()
         self.juhtimine.setFixedWidth(200)
         self.selgitused = Selgitused()
+        self.selgitused.setFixedWidth(200)
 
         self.juhtimine.edasi.connect(lambda: self.valjak.roteeru(1))
         self.juhtimine.tagasi.connect(lambda: self.valjak.roteeru(-1))
@@ -320,8 +324,9 @@ class MainWindow(QMainWindow):
 
         alam_widget = QWidget()
         layout1 = QVBoxLayout(alam_widget)
-        layout1.addWidget(self.juhtimine)
-        layout1.addWidget(self.selgitused)
+        layout1.addWidget(self.juhtimine, 1)
+        layout1.addWidget(self.selgitused, 2)
+        layout1.addStretch(1)
 
         näidatav_widget = QWidget()
         layout = QHBoxLayout(näidatav_widget)
