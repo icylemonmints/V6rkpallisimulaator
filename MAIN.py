@@ -7,6 +7,7 @@ Koodi kirjutamisel on kasutatud ChatGPT ja Claude'i abi.
 """
 
 import sys
+from turtle import pen
 from PySide6.QtWidgets import (
     QApplication, QMainWindow,
     QGraphicsScene, QGraphicsView,
@@ -14,7 +15,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout, QVBoxLayout,
     QWidget, QPushButton, QMessageBox
 )
-from PySide6.QtGui import QBrush, QPen, QColor
+from PySide6.QtGui import QBrush, QPen, QColor, QFont
 from PySide6.QtCore import (
     QParallelAnimationGroup, QPointF, QVariantAnimation, Qt, Signal
 )
@@ -53,6 +54,7 @@ class RectangleWidget(QWidget):
         self.scene = QGraphicsScene(0, 0, 10*self.S, 10*self.S)   # koht, kus asuvad objektid
         self.view = QGraphicsView(self.scene)   # aken, mille kaudu kasutaja neid objekte näeb
         self.view.setFixedSize(10*self.S + 2*self.S, 10*self.S + 2*self.S)
+        self.view.setBackgroundBrush(QBrush(QColor("#000000"))) 
         
         # väljaku loomine
         self.plats = QGraphicsRectItem(0.5*self.S, 0.5*self.S, 9*self.S, 9*self.S)
@@ -62,7 +64,9 @@ class RectangleWidget(QWidget):
 
         # kolmemeetrijoon
         kolmmeetrit = QGraphicsLineItem(0.5*self.S, 0.5*self.S + 3*self.S, 9.5*self.S, 0.5*self.S + 3*self.S)
-        kolmmeetrit.setPen(QPen(QColor("white"), 3))
+        joone_stiil = QPen(QColor("white"), 3)
+        joone_stiil.setCapStyle(Qt.FlatCap)
+        kolmmeetrit.setPen(joone_stiil)
         self.scene.addItem(kolmmeetrit)
 
         # mängijad kogutakse järjendisse, et oleks hiljem hea neid liigutada
@@ -93,6 +97,7 @@ class RectangleWidget(QWidget):
         ring.setPos((0.5 + x)*S, (0.5 + y)*S)   # paneb paika mängija (ehk ringi keskpaiga) koordinaadid
 
         tekst = QGraphicsSimpleTextItem(roll, ring)     # tekst on ringi alamobjekt, seega käib ringiga kaasas
+        tekst.setFont(QFont("Calibri", 20))
         kast = tekst.boundingRect()     # teksti ümber tekib mõtteline ristkülik, muutuja "kast" kirjeldab selle mõõtmeid ja koordinaate ringi suhtes
         tekst.setPos(-kast.width() / 2, -kast.height() / 2)     # seab mõttelise kasti ülemise vasaku nurga koordinaadid nii, et tekst ise jääks ringi keskele
 
