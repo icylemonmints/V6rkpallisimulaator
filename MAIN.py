@@ -263,9 +263,11 @@ class controls(QWidget):
         self.animeerimisnupp.clicked.connect(self.animeerimine)
         self.animeerimisnupp.setStyleSheet("background-color: #DAFFD9; color: black;")
 
+        roteerumised = QHBoxLayout()
+        roteerumised.addWidget(self.roteeru_tagasi)
+        roteerumised.addWidget(self.roteeru_edasi)
         layout = QVBoxLayout()
-        layout.addWidget(self.roteeru_edasi)
-        layout.addWidget(self.roteeru_tagasi)
+        layout.addLayout(roteerumised)
         layout.addWidget(self.vastuvõtunupp)
         layout.addWidget(self.animeerimisnupp)
         self.setLayout(layout)
@@ -303,9 +305,9 @@ class MainWindow(QMainWindow):
 
         self.valjak = RectangleWidget()  
         self.juhtimine = controls()
-        self.juhtimine.setFixedWidth(250)
+        self.juhtimine.setFixedWidth(275)
         self.selgitused = Selgitused()
-        self.selgitused.setFixedWidth(250)
+        self.selgitused.setFixedWidth(275)
 
         self.juhtimine.edasi.connect(lambda: self.valjak.roteeru(1))
         self.juhtimine.tagasi.connect(lambda: self.valjak.roteeru(-1))
@@ -314,6 +316,7 @@ class MainWindow(QMainWindow):
 
         alam_widget = QWidget()
         layout1 = QVBoxLayout(alam_widget)
+        layout1.addStretch(1)
         layout1.addWidget(self.juhtimine, 1)
         layout1.addWidget(self.selgitused, 2)
         layout1.addStretch(1)
