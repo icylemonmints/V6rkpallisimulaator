@@ -11,7 +11,7 @@ from turtle import pen
 from PySide6.QtWidgets import (
     QApplication, QMainWindow,
     QGraphicsScene, QGraphicsView,
-    QGraphicsRectItem, QGraphicsLineItem, QGraphicsEllipseItem, QGraphicsSimpleTextItem,
+    QGraphicsRectItem,QGraphicsLineItem,QGraphicsEllipseItem,QGraphicsSimpleTextItem,QGraphicsTextItem,
     QHBoxLayout, QVBoxLayout,
     QWidget, QPushButton, QMessageBox
 )
@@ -138,33 +138,37 @@ class RectangleWidget(QWidget):
     def ründeasetus(self, mangija):
         """Mängijad liiguvad rünnaku asukohtadesse"""
                
-        #sidemängija, samasse kohta
+        #sidemängija
         if mangija == self.mangijad[0]:
             lõppasukoht = (self.S*(0.5 + 6.5), self.S*(0.5 + 1))
         #ESIMENE NURGARÜNDAJA, sõltub ees-/tagaliinist
         elif mangija == self.mangijad[1]:
-            if asetused[(1 + self.nihe) % 6 + 1] in eesliin:
+            if asetused[(1 + 6 - self.nihe) % 6 + 1] in eesliin:
                 lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 3))
             else:
                 lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 7))
         #ESIMENE TEMPORÜNDAJA, sõltub ees-/tagaliinist
         elif mangija == self.mangijad[2]:
-            if asetused[(2 + self.nihe) % 6 + 1] in eesliin:
+            if asetused[(2 + 6 - self.nihe) % 6 + 1] in eesliin:
                 lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 3))
             else:
                 lõppasukoht = (self.S*(0.5 + 2), self.S*(0.5 + 6))
         #DIAGONAALRÜNDAJA, umbkaudu samasse kohta mõlemal juhul
         elif mangija == self.mangijad[3]:
-            lõppasukoht = (self.S*(0.5 + 8.4), self.S*(0.5 + 3))
+            if asetused[(3 + 6 - self.nihe) % 6 + 1] in eesliin:
+                lõppasukoht = (self.S*(0.5 + 8.4), self.S*(0.5 + 3))
+            else:
+                lõppasukoht = (self.S*(0.5 + 8.4), self.S*(0.5 + 4.5))
+            print(asetused[(3 + 6 - self.nihe) % 6 + 1] in eesliin)
         #TEINE NURGARÜNDAJA, sõltub ees-/tagaliinist
         elif mangija == self.mangijad[4]:
-            if asetused[(4 + self.nihe) % 6 + 1] in eesliin:
+            if asetused[(4 + 6 - self.nihe) % 6 + 1] in eesliin:
                 lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 3))
             else:
                 lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 8))
         #TEINE TEMPORÜNDAJA, sõltub ees-/tagaliinist
         elif mangija == self.mangijad[5]:
-            if asetused[(5 + self.nihe) % 6 + 1] in eesliin:
+            if asetused[(5 + 6 - self.nihe) % 6 + 1] in eesliin:
                 lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 3))
             else:
                 lõppasukoht = (self.S*(0.5 + 2), self.S*(0.5 + 5))
@@ -175,37 +179,37 @@ class RectangleWidget(QWidget):
                    
         #sidemängija, sõltub ees-/tagaliinist
         if mangija == self.mangijad[0]:
-            if asetused[(0 + self.nihe) % 6 + 1] not in eesliin:
+            if asetused[(6 - self.nihe) % 6 + 1] in eesliin:
                 lõppasukoht = (self.S*(0.5 + 7), self.S*(0.5 + 1))
             else:
                 lõppasukoht = (self.S*(0.5 + 8), self.S*(0.5 + 5.5))
         #ESIMENE NURGARÜNDAJA, sõltub ees-/tagaliinist
         elif mangija == self.mangijad[1]:
-            if asetused[(1 + self.nihe) % 6 + 1] in eesliin:
+            if asetused[(6 + 1 - self.nihe) % 6 + 1] in eesliin:
                 lõppasukoht = (self.S*(0.5 + 2.5), self.S*(0.5 + 1))
             else:
                 lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 7))
         #ESIMENE TEMPORÜNDAJA, sõltub ees-/tagaliinist
         elif mangija == self.mangijad[2]:
-            if asetused[(2 + self.nihe) % 6 + 1] in eesliin:
+            if asetused[(6 + 2 - self.nihe) % 6 + 1] in eesliin:
                 lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 1))
             else:
                 lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 5.5))
         #DIAGONAALRÜNDAJA, sõltub ees-/tagaliinist
         elif mangija == self.mangijad[3]:
-            if asetused[(3 + self.nihe) % 6 + 1] in eesliin:
+            if asetused[(6 + 3 - self.nihe) % 6 + 1] in eesliin:
                 lõppasukoht = (self.S*(0.5 + 7), self.S*(0.5 + 1))
             else:
                 lõppasukoht = (self.S*(0.5 + 8), self.S*(0.5 + 5.5))
         #TEINE NURGARÜNDAJA, sõltub ees-/tagaliinist
         elif mangija == self.mangijad[4]:
-            if asetused[(4 + self.nihe) % 6 + 1] not in eesliin:
+            if asetused[(6 + 4 - self.nihe) % 6 + 1] in eesliin:
                 lõppasukoht = (self.S*(0.5 + 2.5), self.S*(0.5 + 1))
             else:
                 lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 7))
         #TEINE TEMPORÜNDAJA, sõltub ees-/tagaliinist
         elif mangija == self.mangijad[5]:
-            if asetused[(5 + self.nihe) % 6 + 1] in eesliin:
+            if asetused[(6 + 5 - self.nihe) % 6 + 1] in eesliin:
                 lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 1))
             else:
                 lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 5.5))
@@ -228,6 +232,7 @@ class RectangleWidget(QWidget):
         self.animatsioonid.start()
 
         self.valmisRünnakuks = not self.valmisRünnakuks
+        print("Liikusin")
         
 class controls(QWidget):
     """Loob akna juhtnuppude näitamiseks.
@@ -265,6 +270,29 @@ class controls(QWidget):
         layout.addWidget(self.animeerimisnupp)
         self.setLayout(layout)
 
+class Selgitused(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.stseen = QGraphicsScene()
+        self.vaade = QGraphicsView()
+        self.vaade.setScene(self.stseen)
+
+        kast = QGraphicsRectItem(10, 10, 178, 275)
+        kast.setBrush(QBrush(QColor("#D6D6D6")))
+        kast.setPen(QPen(Qt.PenStyle.NoPen))
+                            
+        selgitus = QGraphicsTextItem()     # luuakse tekstisisaldav objekt
+        selgitus.setPlainText("Mulamula ja mulamula ja mulamula ja mulamula ja mulamula ja mulamula")
+        selgitus.setDefaultTextColor(QColor("black"))
+        selgitus.setTextWidth(148)
+
+        selgitus.setPos(13,11)     # väärtustatakse koordinaadid, kuhu ta ilmuks
+
+        self.stseen.addItem(kast)
+        self.stseen.addItem(selgitus)
+        layout = QHBoxLayout(self)
+        layout.addWidget(self.vaade)
+
 class MainWindow(QMainWindow):
     """Loob akna, et näha väljakut, mängijaid ja nuppe, mis on eelnevalt defineeritud."""
     
@@ -276,20 +304,30 @@ class MainWindow(QMainWindow):
         self.valjak = RectangleWidget()  
         self.juhtimine = controls()
         self.juhtimine.setFixedWidth(200)
+        self.selgitused = Selgitused()
+        self.selgitused.setFixedWidth(200)
 
         self.juhtimine.edasi.connect(lambda: self.valjak.roteeru(1))
         self.juhtimine.tagasi.connect(lambda: self.valjak.roteeru(-1))
         self.juhtimine.vastuvõttu.connect(self.valjak.vastuvotu_asendisse)
         self.juhtimine.animeerimine.connect(self.valjak.animatsiooni_näitamine)
+
+        alam_widget = QWidget()
+        layout1 = QVBoxLayout(alam_widget)
+        layout1.addWidget(self.juhtimine, 1)
+        layout1.addWidget(self.selgitused, 2)
+        layout1.addStretch(1)
+
         näidatav_widget = QWidget()
         layout = QHBoxLayout(näidatav_widget)
         layout.addStretch(1)
         layout.addWidget(self.valjak)
-        layout.addWidget(self.juhtimine)
+        layout.addWidget(alam_widget)
         layout.addStretch(1)
         self.setCentralWidget(näidatav_widget)
 
     def sissejuhatus(self):
+        """Tervituskast mudeli avamisel"""
         tekstikast = QMessageBox(self)
         tekstikast.setWindowTitle("Tervitus")
         tekstikast.setText("Heii!!\n\n" \
