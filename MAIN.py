@@ -277,14 +277,14 @@ class Selgitused(QWidget):
         self.vaade = QGraphicsView()
         self.vaade.setScene(self.stseen)
 
-        kast = QGraphicsRectItem(10, 10, 178, 275)
-        kast.setBrush(QBrush(QColor("#D6D6D6")))
+        kast = QGraphicsRectItem(0, 0, 228, 270)
+        kast.setBrush(QBrush(QColor("#FFCEAD")))
         kast.setPen(QPen(Qt.PenStyle.NoPen))
                             
-        selgitus = QGraphicsTextItem()     # luuakse tekstisisaldav objekt
+        selgitus = QGraphicsTextItem()     # luuakse teksti sisaldav objekt
         selgitus.setPlainText("Mulamula ja mulamula ja mulamula ja mulamula ja mulamula ja mulamula")
         selgitus.setDefaultTextColor(QColor("black"))
-        selgitus.setTextWidth(148)
+        selgitus.setTextWidth(200)
 
         selgitus.setPos(13,11)     # väärtustatakse koordinaadid, kuhu ta ilmuks
 
@@ -303,9 +303,9 @@ class MainWindow(QMainWindow):
 
         self.valjak = RectangleWidget()  
         self.juhtimine = controls()
-        self.juhtimine.setFixedWidth(200)
+        self.juhtimine.setFixedWidth(250)
         self.selgitused = Selgitused()
-        self.selgitused.setFixedWidth(200)
+        self.selgitused.setFixedWidth(250)
 
         self.juhtimine.edasi.connect(lambda: self.valjak.roteeru(1))
         self.juhtimine.tagasi.connect(lambda: self.valjak.roteeru(-1))
