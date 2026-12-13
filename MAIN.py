@@ -9,7 +9,7 @@ Koodi kirjutamisel on kasutatud ChatGPT ja Claude'i abi.
 import sys
 from turtle import pen
 from PySide6.QtWidgets import (
-    QApplication, QMainWindow,
+    QApplication, QFrame, QMainWindow,
     QGraphicsScene, QGraphicsView,
     QGraphicsRectItem,QGraphicsLineItem,QGraphicsEllipseItem,QGraphicsSimpleTextItem,QGraphicsTextItem,
     QHBoxLayout, QVBoxLayout,
@@ -241,7 +241,6 @@ class RectangleWidget(QWidget):
         self.animatsioonid.start()
 
         self.valmisRünnakuks = not self.valmisRünnakuks
-        print("Liikusin")
         
 class controls(QWidget):
     """Loob akna juhtnuppude näitamiseks.
@@ -287,8 +286,10 @@ class Selgitused(QWidget):
         self.stseen = QGraphicsScene()
         self.vaade = QGraphicsView()
         self.vaade.setScene(self.stseen)
+        self.vaade.setFixedSize(250, 250)
+        self.vaade.setFrameShape(QFrame.Shape.NoFrame)
 
-        kast = QGraphicsRectItem(0, 0, 228, 270)
+        kast = QGraphicsRectItem(0, 0, 250, 250)
         kast.setBrush(QBrush(QColor("#FFCEAD")))
         kast.setPen(QPen(Qt.PenStyle.NoPen))
                             
