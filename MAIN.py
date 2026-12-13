@@ -114,6 +114,8 @@ class RectangleWidget(QWidget):
 
             self.kontrolli_libero(i, koht, (5,6))
 
+        self.selgitused.setPlainText("Ametlikult asetsevad mängijad väljakul nii, selle põhjal korraldatakse ka nende korraline edasi liikumine platsil.")
+
     def kontrolli_libero(self, i, koht, tsoonid):
         """Kui tempomängija on vahetunud tagaliinis libero vastu, muudetakse ringi värv ja tekst vastavaks"""
         roll = rollid[i]
@@ -134,6 +136,9 @@ class RectangleWidget(QWidget):
             
             koht = (i + 6 - self.nihe) % 6 + 1
             self.kontrolli_libero(i, koht, (1, 5, 6))
+
+        self.selgitused.setPlainText("Mängijad on sellises asendis, kus neil on hea servi vastu võtta.\n" \
+                                    "Iga mängija peab olema õigesti nende mängijate suhtes, kes on selles asetuses temaga külgnevates tsoonides.")
        
     def ründeasetus(self, mangija):
         """Mängijad liiguvad rünnaku asukohtadesse"""
@@ -172,6 +177,8 @@ class RectangleWidget(QWidget):
                 lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 3))
             else:
                 lõppasukoht = (self.S*(0.5 + 2), self.S*(0.5 + 5))
+        
+        self.selgitused.setPlainText("Mängijad on valmis ründama.") 
         return lõppasukoht
 
     def blokiasetus(self, mangija):
@@ -213,6 +220,8 @@ class RectangleWidget(QWidget):
                 lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 1))
             else:
                 lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 5.5))
+        
+        self.selgitused.setPlainText("Esiliin on blokis, tagaliin läheb kaitseasendisse.")
         return lõppasukoht
     
     def animatsiooni_näitamine(self):
@@ -283,15 +292,15 @@ class Selgitused(QWidget):
         kast.setBrush(QBrush(QColor("#FFCEAD")))
         kast.setPen(QPen(Qt.PenStyle.NoPen))
                             
-        selgitus = QGraphicsTextItem()     # luuakse teksti sisaldav objekt
-        selgitus.setPlainText("Mulamula ja mulamula ja mulamula ja mulamula ja mulamula ja mulamula")
-        selgitus.setDefaultTextColor(QColor("black"))
-        selgitus.setTextWidth(200)
+        self.selgitus = QGraphicsTextItem()     # luuakse teksti sisaldav objekt
+        self.selgitus.setPlainText("Ametlikult asetsevad mängijad väljakul nii, selle põhjal korraldatakse ka nende korraline edasi liikumine platsil.")       
+        self.selgitus.setDefaultTextColor(QColor("black"))
+        self.selgitus.setTextWidth(200)
 
-        selgitus.setPos(13,11)     # väärtustatakse koordinaadid, kuhu ta ilmuks
+        self.selgitus.setPos(13,11)     # väärtustatakse koordinaadid, kuhu ta ilmuks
 
         self.stseen.addItem(kast)
-        self.stseen.addItem(selgitus)
+        self.stseen.addItem(self.selgitus)
         layout = QHBoxLayout(self)
         layout.addWidget(self.vaade)
 
@@ -308,6 +317,7 @@ class MainWindow(QMainWindow):
         self.juhtimine.setFixedWidth(275)
         self.selgitused = Selgitused()
         self.selgitused.setFixedWidth(275)
+        self.valjak.selgitused = self.selgitused.selgitus
 
         self.juhtimine.edasi.connect(lambda: self.valjak.roteeru(1))
         self.juhtimine.tagasi.connect(lambda: self.valjak.roteeru(-1))
