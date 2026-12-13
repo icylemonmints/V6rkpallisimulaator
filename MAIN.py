@@ -47,6 +47,8 @@ class RectangleWidget(QWidget):
     
     def __init__(self):
         super().__init__()
+        ## OMG NII SAAB KONTROLLIDA FHLISUDFHUID
+        # raise Exception("THIS IS THE FILE I AM EDITING")
         self.S = 50
         self.nihe = 0       # näitab, mitu korda on mängijad võrreldes algse asetusega edasi liikunud
         self.valmisRünnakuks = True
@@ -129,7 +131,50 @@ class RectangleWidget(QWidget):
 
     def vastuvotu_asendisse(self):
         """Mängijad on servi vastu võttes strateegiliselt õigete kohtade peal, samal ajal lähtudes võrkpalli reeglitest."""
-        koordinaadid = vastuvotu_asendid[self.nihe]
+        match self.nihe:
+            case 0:
+                self.mangijad[0].setPos(self.S*(0.5 + 8.2), self.S*(0.5 + 5.5))
+                self.mangijad[1].setPos(self.S*(0.5 + 7), self.S*(0.5 + 5))
+                self.mangijad[2].setPos(self.S*(0.5 + 4.5), self.S*(0.5 + 2))
+                self.mangijad[3].setPos(self.S*(0.5 + 1), self.S*(0.5 + 3))
+                self.mangijad[4].setPos(self.S*(0.5 + 2), self.S*(0.5 + 6))
+                self.mangijad[5].setPos(self.S*(0.5 + 4.5), self.S*(0.5 + 7))
+            case 1:
+                self.mangijad[0].setPos(self.S*(0.5 + 4.8), self.S*(0.5 + 2))
+                self.mangijad[1].setPos(self.S*(0.5 + 7.5), self.S*(0.5 + 6))
+                self.mangijad[2].setPos(self.S*(0.5 + 7), self.S*(0.5 + 3))
+                self.mangijad[3].setPos(self.S*(0.5 + 6), self.S*(0.5 + 1))
+                self.mangijad[4].setPos(self.S*(0.5 + 1.5), self.S*(0.5 + 5))
+                self.mangijad[5].setPos(self.S*(0.5 + 4.2), self.S*(0.5 + 7.5))
+            case 2:
+                self.mangijad[0].setPos(self.S*(0.5 + 1.5), self.S*(0.5 + 2.8))
+                self.mangijad[1].setPos(self.S*(0.5 + 4), self.S*(0.5 + 7))
+                self.mangijad[2].setPos(self.S*(0.5 + 6), self.S*(0.5 + 6.5))
+                self.mangijad[3].setPos(self.S*(0.5 + 8), self.S*(0.5 + 5))
+                self.mangijad[4].setPos(self.S*(0.5 + 2), self.S*(0.5 + 5))
+                self.mangijad[5].setPos(self.S*(0.5 + 1), self.S*(0.5 + 1))
+            case 3:
+                self.mangijad[0].setPos(self.S*(0.5 + 1), self.S*(0.5 + 1))
+                self.mangijad[1].setPos(self.S*(0.5 + 3), self.S*(0.5 + 6.2))
+                self.mangijad[2].setPos(self.S*(0.5 + 6), self.S*(0.5 + 6.5))
+                self.mangijad[3].setPos(self.S*(0.5 + 8), self.S*(0.5 + 5))
+                self.mangijad[4].setPos(self.S*(0.5 + 2), self.S*(0.5 + 4))
+                self.mangijad[5].setPos(self.S*(0.5 + 1.5), self.S*(0.5 + 2.5))
+            case 4:
+                self.mangijad[0].setPos(self.S*(0.5 + 4.5), self.S*(0.5 + 2))
+                self.mangijad[1].setPos(self.S*(0.5 + 1.5), self.S*(0.5 + 4))
+                self.mangijad[2].setPos(self.S*(0.5 + 3), self.S*(0.5 + 6.5))
+                self.mangijad[3].setPos(self.S*(0.5 + 5), self.S*(0.5 + 7.2))
+                self.mangijad[4].setPos(self.S*(0.5 + 7.5), self.S*(0.5 + 6))
+                self.mangijad[5].setPos(self.S*(0.5 + 8), self.S*(0.5 + 3))
+            case 5:
+                self.mangijad[0].setPos(self.S*(0.5 + 7), self.S*(0.5 + 2))
+                self.mangijad[1].setPos(self.S*(0.5 + 1.8), self.S*(0.5 + 5.5))
+                self.mangijad[2].setPos(self.S*(0.5 + 1), self.S*(0.5 + 2))
+                self.mangijad[3].setPos(self.S*(0.5 + 3), self.S*(0.5 + 8))
+                self.mangijad[4].setPos(self.S*(0.5 + 4.5), self.S*(0.5 + 6))
+                self.mangijad[5].setPos(self.S*(0.5 + 7.5), self.S*(0.5 + 6))
+        
         for i in range(6):
             x, y = koordinaadid[i]
             self.mangijad[i].setPos(self.S*(0.5 + x), self.S*(0.5 + y))
