@@ -348,7 +348,7 @@ class MainWindow(QMainWindow):
                             "Siin on võrkpallimängu mudel, mida saad õpieesmärkidel kasutada.\n\n" \
                             "Saad nuppudega soovitud vastuvõtu asetusi vaadata ning 'liigu edasi' nupuga sealt rünnakut ja blokki vaadata.")
         varvid = QPalette()
-        varvid.setColor(QPalette.Window, QColor("#765AF0"))
+        varvid.setColor(QPalette.Window, QColor("#3B1900"))
         varvid.setColor(QPalette.WindowText, QColor("#FFFFFF"))
         tekstikast.setPalette(varvid)
         tekstikast.exec()
