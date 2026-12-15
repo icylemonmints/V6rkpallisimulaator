@@ -164,7 +164,6 @@ class RectangleWidget(QWidget):
                 lõppasukoht = (self.S*(0.5 + 8.4), self.S*(0.5 + 3))
             else:
                 lõppasukoht = (self.S*(0.5 + 8.4), self.S*(0.5 + 4.5))
-            print(asetused[(3 + 6 - self.nihe) % 6 + 1] in eesliin)
         #TEINE NURGARÜNDAJA, sõltub ees-/tagaliinist
         elif mangija == self.mangijad[4]:
             if asetused[(4 + 6 - self.nihe) % 6 + 1] in eesliin:
