@@ -54,8 +54,10 @@ class RectangleWidget(QWidget):
         self.valmisRünnakuks = True
         
         self.scene = QGraphicsScene(0, 0, 10*self.S, 10*self.S)   # koht, kus asuvad objektid
+        self.scene.setBackgroundBrush(QBrush(QColor("#2D2D2D"))) #2D2D2D
         self.view = QGraphicsView(self.scene)   # aken, mille kaudu kasutaja neid objekte näeb
         self.view.setFixedSize(10*self.S + 2*self.S, 10*self.S + 2*self.S)
+        self.view.setFrameShape(QFrame.Shape.NoFrame)
         
         # väljaku loomine
         self.plats = QGraphicsRectItem(0.5*self.S, 0.5*self.S, 9*self.S, 9*self.S)
@@ -195,6 +197,10 @@ class RectangleWidget(QWidget):
         elif mangija == self.mangijad[1]:
             if asetused[(1 + 6 - self.nihe) % 6 + 1] in eesliin:
                 lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 3))
+                if asetused[(1 + 6 - self.nihe) % 6 + 1] == asetused[2]:
+                    lõppasukoht = (self.S*(0.5 + 8.4), self.S*(0.5 + 3))
+                else:
+                    lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 3))
             else:
                 lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 7))
         #ESIMENE TEMPORÜNDAJA, sõltub ees-/tagaliinist
@@ -206,7 +212,10 @@ class RectangleWidget(QWidget):
         #DIAGONAALRÜNDAJA, umbkaudu samasse kohta mõlemal juhul
         elif mangija == self.mangijad[3]:
             if asetused[(3 + 6 - self.nihe) % 6 + 1] in eesliin:
-                lõppasukoht = (self.S*(0.5 + 8.4), self.S*(0.5 + 3))
+                if asetused[(3 + 6 - self.nihe) % 6 + 1] == asetused[4]:
+                    lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 3))
+                else:
+                    lõppasukoht = (self.S*(0.5 + 8.4), self.S*(0.5 + 3))
             else:
                 lõppasukoht = (self.S*(0.5 + 8.4), self.S*(0.5 + 4.5))
             print(asetused[(3 + 6 - self.nihe) % 6 + 1] in eesliin)
@@ -302,19 +311,19 @@ class controls(QWidget):
 
         self.roteeru_edasi = QPushButton("Rotatsioon edasi")
         self.roteeru_edasi.clicked.connect(self.edasi)
-        self.roteeru_edasi.setStyleSheet("background-color: #E1DEFF; color: black;")
+        self.roteeru_edasi.setStyleSheet("background-color: #6081D1; color: black;")
 
         self.roteeru_tagasi = QPushButton("Rotatsioon tagasi")
         self.roteeru_tagasi.clicked.connect(self.tagasi)
-        self.roteeru_tagasi.setStyleSheet("background-color: #E1DEFF; color: black;")
+        self.roteeru_tagasi.setStyleSheet("background-color: #6081D1; color: black;")
 
         self.vastuvõtunupp = QPushButton("Vastuvõtu asendisse")
         self.vastuvõtunupp.clicked.connect(self.vastuvõttu)
-        self.vastuvõtunupp.setStyleSheet("background-color: #D9FAFF; color: black;")
+        self.vastuvõtunupp.setStyleSheet("background-color: #6081D1; color: black;")
 
         self.animeerimisnupp = QPushButton("Liigu edasi")
         self.animeerimisnupp.clicked.connect(self.animeerimine)
-        self.animeerimisnupp.setStyleSheet("background-color: #DAFFD9; color: black;")
+        self.animeerimisnupp.setStyleSheet("background-color: #6081D1; color: black;")
 
         roteerumised = QHBoxLayout()
         roteerumised.addWidget(self.roteeru_tagasi)
@@ -335,7 +344,7 @@ class Selgitused(QWidget):
         self.vaade.setFrameShape(QFrame.Shape.NoFrame)
 
         kast = QGraphicsRectItem(0, 0, 250, 250)
-        kast.setBrush(QBrush(QColor("#FFCEAD")))
+        kast.setBrush(QBrush(QColor("#B0CAD6")))
         kast.setPen(QPen(Qt.PenStyle.NoPen))
                             
         self.selgitus = QGraphicsTextItem()     # luuakse teksti sisaldav objekt
@@ -356,7 +365,7 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Võrkpallirotatsioonide simulaator")
-        self.setPalette(QPalette(QColor("#FFFFFF")))
+        self.setPalette(QPalette(QColor("#2D2D2D")))#2D2D2D #484848
 
         self.valjak = RectangleWidget()  
         self.juhtimine = controls()
@@ -393,7 +402,7 @@ class MainWindow(QMainWindow):
                             "Siin on võrkpallimängu mudel, mida saad õpieesmärkidel kasutada.\n\n" \
                             "Saad nuppudega soovitud vastuvõtu asetusi vaadata ning 'liigu edasi' nupuga sealt rünnakut ja blokki vaadata.")
         varvid = QPalette()
-        varvid.setColor(QPalette.Window, QColor("#765AF0"))
+        varvid.setColor(QPalette.Window, QColor("#302017"))
         varvid.setColor(QPalette.WindowText, QColor("#FFFFFF"))
         tekstikast.setPalette(varvid)
         tekstikast.exec()
