@@ -51,10 +51,10 @@ class RectangleWidget(QWidget):
         # raise Exception("THIS IS THE FILE I AM EDITING")
         self.S = 50
         self.nihe = 0       # näitab, mitu korda on mängijad võrreldes algse asetusega edasi liikunud
-        self.valmisRünnakuks = True
+        self.valmisRünnakuks = True       # näitab, kas animatsiooni nupp liigutab mängijad ründeasetusse või blokiasetusse
         
         self.scene = QGraphicsScene(0, 0, 10*self.S, 10*self.S)   # koht, kus asuvad objektid
-        self.scene.setBackgroundBrush(QBrush(QColor("#2D2D2D"))) #2D2D2D
+        self.scene.setBackgroundBrush(QBrush(QColor("#2D2D2D")))
         self.view = QGraphicsView(self.scene)   # aken, mille kaudu kasutaja neid objekte näeb
         self.view.setFixedSize(10*self.S + 2*self.S, 10*self.S + 2*self.S)
         self.view.setFrameShape(QFrame.Shape.NoFrame)
@@ -196,7 +196,7 @@ class RectangleWidget(QWidget):
         #ESIMENE NURGARÜNDAJA, sõltub ees-/tagaliinist
         elif mangija == self.mangijad[1]:
             if asetused[(1 + 6 - self.nihe) % 6 + 1] in eesliin:
-                lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 3))
+                #lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 3))
                 if asetused[(1 + 6 - self.nihe) % 6 + 1] == asetused[2]:
                     lõppasukoht = (self.S*(0.5 + 8.4), self.S*(0.5 + 3))
                 else:
@@ -311,19 +311,19 @@ class controls(QWidget):
 
         self.roteeru_edasi = QPushButton("Rotatsioon edasi")
         self.roteeru_edasi.clicked.connect(self.edasi)
-        self.roteeru_edasi.setStyleSheet("background-color: #6081D1; color: black;")
+        self.roteeru_edasi.setStyleSheet("background-color: #5BA9B3; color: black;")
 
         self.roteeru_tagasi = QPushButton("Rotatsioon tagasi")
         self.roteeru_tagasi.clicked.connect(self.tagasi)
-        self.roteeru_tagasi.setStyleSheet("background-color: #6081D1; color: black;")
+        self.roteeru_tagasi.setStyleSheet("background-color: #5BA9B3; color: black;") #6081D1
 
         self.vastuvõtunupp = QPushButton("Vastuvõtu asendisse")
         self.vastuvõtunupp.clicked.connect(self.vastuvõttu)
-        self.vastuvõtunupp.setStyleSheet("background-color: #6081D1; color: black;")
+        self.vastuvõtunupp.setStyleSheet("background-color: #5B7DB3; color: black;")
 
         self.animeerimisnupp = QPushButton("Liigu edasi")
         self.animeerimisnupp.clicked.connect(self.animeerimine)
-        self.animeerimisnupp.setStyleSheet("background-color: #6081D1; color: black;")
+        self.animeerimisnupp.setStyleSheet("background-color: #655BB3; color: black;")
 
         roteerumised = QHBoxLayout()
         roteerumised.addWidget(self.roteeru_tagasi)
