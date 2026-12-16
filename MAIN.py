@@ -63,11 +63,11 @@ class PlatsiTegevus(QWidget):
         self.scene.addItem(self.plats)
 
         # kolmemeetrijoon
-        kolmmeetrit = QGraphicsLineItem(0.5*self.S, 0.5*self.S + 3*self.S, 9.5*self.S, 0.5*self.S + 3*self.S)
+        kolm_meetrit = QGraphicsLineItem(0.5*self.S, 0.5*self.S + 3*self.S, 9.5*self.S, 0.5*self.S + 3*self.S)
         joone_stiil = QPen(QColor("white"), 3)
         joone_stiil.setCapStyle(Qt.FlatCap)
-        kolmmeetrit.setPen(joone_stiil)
-        self.scene.addItem(kolmmeetrit)
+        kolm_meetrit.setPen(joone_stiil)
+        self.scene.addItem(kolm_meetrit)
 
         # mängijad kogutakse järjendisse, et oleks hiljem hea neid liigutada
         self.mangijad = []
@@ -230,11 +230,10 @@ class PlatsiTegevus(QWidget):
         """Tee mängijate liikumised rünnakusse ja blokki sujuvaks."""
 
         self.animatsioonid = QParallelAnimationGroup(self)
-        valmisRünnakuks = self.valmisRünnakuks
         
         for mangija in self.mangijad:
             self.animatsioon = QVariantAnimation(self)
-            if valmisRünnakuks:
+            if self.valmisRünnakuks:
                 x, y = self.ründeasetus(mangija)
             else:
                 x, y = self.blokiasetus(mangija)
@@ -303,7 +302,6 @@ class Tekstikast(QWidget):
         self.selgitus = QGraphicsTextItem()
         self.selgitus.setPlainText("Ametlikult asetsevad mängijad väljakul nii, selle põhjal korraldatakse ka nende korraline edasi liikumine platsil.")       
         self.selgitus.setTextWidth(200)
-
         self.selgitus.setPos(13,11)     
 
         self.stseen.addItem(kast)
@@ -324,25 +322,27 @@ class MainWindow(QMainWindow):
         self.juhtimine.setFixedWidth(275)
         self.selgitused = Tekstikast()
         self.selgitused.setFixedWidth(275)
+
+        # tekstikasti ja väljakuklassi ühendamine, et saaksime väljakul toimuvat kirjeldada
         self.valjak.selgitused = self.selgitused.selgitus
 
+        # signaalide ühendamine meetoditega
         self.juhtimine.edasi.connect(lambda: self.valjak.roteeru(1))
         self.juhtimine.tagasi.connect(lambda: self.valjak.roteeru(-1))
         self.juhtimine.vastuvõttu.connect(self.valjak.vastuvotu_asendisse)
         self.juhtimine.animeerimine.connect(self.valjak.animatsiooni_näitamine)
 
-        alam_widget = QWidget()
-        layout1 = QVBoxLayout(alam_widget)
-        layout1.addStretch(1)
-        layout1.addWidget(self.juhtimine, 1)
-        layout1.addWidget(self.selgitused, 2)
-        layout1.addStretch(1)
+        parem_tulp = QVBoxLayout()
+        parem_tulp.addStretch(1)
+        parem_tulp.addWidget(self.juhtimine, 1)
+        parem_tulp.addWidget(self.selgitused, 2)
+        parem_tulp.addStretch(1)
 
         näidatav_widget = QWidget()
         layout = QHBoxLayout(näidatav_widget)
         layout.addStretch(1)
         layout.addWidget(self.valjak)
-        layout.addWidget(alam_widget)
+        layout.addLayout(parem_tulp)
         layout.addStretch(1)
         self.setCentralWidget(näidatav_widget)
 
