@@ -7,7 +7,6 @@ Koodi kirjutamisel on kasutatud ChatGPT ja Claude'i abi.
 """
 
 import sys
-from turtle import pen
 from PySide6.QtWidgets import (
     QApplication, QFrame, QMainWindow,
     QGraphicsScene, QGraphicsView,
@@ -25,8 +24,8 @@ asetused = {
     4: (1.5, 2), 3: (4.5, 2), 2: (7.5, 2),
     5: (1.5, 6), 6: (4.5, 6), 1: (7.5, 6)
 }
-eesliin = [asetused[4], asetused[3], asetused[2]]
-tagaliin = [asetused[5], asetused[6], asetused[1]]
+eesliin = (4, 3, 2)
+tagaliin = (5, 6, 1)
 
 # vastuvõtu asendid sõltuvalt süsteemi nihkest
 vastuvotu_asendid = [[(8.2, 5.5), (7, 5), (4.5, 2), (1, 3), (2, 5.8), (4.5, 6.2)], 
@@ -140,83 +139,89 @@ class PlatsiTegevus(QWidget):
        
     def ründeasetus(self, mangija):
         """Liiguta mängijad rünnaku asukohtadesse."""
-               
-        #sidemängija
-        if mangija == self.mangijad[0]:
-            lõppasukoht = (self.S*(0.5 + 6.5), self.S*(0.5 + 1))
-        #ESIMENE NURGARÜNDAJA, sõltub ees-/tagaliinist
-        elif mangija == self.mangijad[1]:
-            if asetused[(1 + 6 - self.nihe) % 6 + 1] in eesliin:
-                lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 3))
-            else:
-                lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 7))
-        #ESIMENE TEMPORÜNDAJA, sõltub ees-/tagaliinist
-        elif mangija == self.mangijad[2]:
-            if asetused[(2 + 6 - self.nihe) % 6 + 1] in eesliin:
-                lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 3))
-            else:
-                lõppasukoht = (self.S*(0.5 + 2), self.S*(0.5 + 6))
-        #DIAGONAALRÜNDAJA, umbkaudu samasse kohta mõlemal juhul
-        elif mangija == self.mangijad[3]:
-            if asetused[(3 + 6 - self.nihe) % 6 + 1] in eesliin:
-                lõppasukoht = (self.S*(0.5 + 8.4), self.S*(0.5 + 3))
-            else:
-                lõppasukoht = (self.S*(0.5 + 8.4), self.S*(0.5 + 4.5))
-        #TEINE NURGARÜNDAJA, sõltub ees-/tagaliinist
-        elif mangija == self.mangijad[4]:
-            if asetused[(4 + 6 - self.nihe) % 6 + 1] in eesliin:
-                lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 3))
-            else:
-                lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 8))
-        #TEINE TEMPORÜNDAJA, sõltub ees-/tagaliinist
-        elif mangija == self.mangijad[5]:
-            if asetused[(5 + 6 - self.nihe) % 6 + 1] in eesliin:
-                lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 3))
-            else:
-                lõppasukoht = (self.S*(0.5 + 2), self.S*(0.5 + 5))
+
+        indeks = self.mangijad.index(mangija)
+        tsoon = (indeks + 6 - self.nihe) % 6 + 1
+        match indeks:
+            
+            case 0:  # sidemängija
+                lõppasukoht = (self.S*(0.5 + 6.5), self.S*(0.5 + 1))
+            
+            case 1:  # esimene nurgaründaja
+                if tsoon in eesliin:
+                    lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 3))
+                else:
+                    lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 7))
+
+            case 2:  # esimene temporündaja
+                if tsoon in eesliin:
+                    lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 3))
+                else:
+                    lõppasukoht = (self.S*(0.5 + 2), self.S*(0.5 + 6))
+        
+            case 3:  # diagoonalründaja
+                if tsoon in eesliin:
+                    lõppasukoht = (self.S*(0.5 + 8.4), self.S*(0.5 + 3))
+                else:
+                    lõppasukoht = (self.S*(0.5 + 8.4), self.S*(0.5 + 4.5))
+        
+            case 4: # teine nurgaründaja
+                if tsoon in eesliin:
+                    lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 3))
+                else:
+                    lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 8))
+        
+            case 5: # teine temporündaja
+                if tsoon in eesliin:
+                    lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 3))
+                else:
+                    lõppasukoht = (self.S*(0.5 + 2), self.S*(0.5 + 5))
         
         self.selgitused.setPlainText("Mängijad on valmis ründama.") 
         return lõppasukoht
 
     def blokiasetus(self, mangija):
         """Liiguta mängijad kaitse asukohtadesse."""
-                   
-        #sidemängija, sõltub ees-/tagaliinist
-        if mangija == self.mangijad[0]:
-            if asetused[(6 - self.nihe) % 6 + 1] in eesliin:
-                lõppasukoht = (self.S*(0.5 + 7), self.S*(0.5 + 1))
-            else:
-                lõppasukoht = (self.S*(0.5 + 8), self.S*(0.5 + 5.5))
-        #ESIMENE NURGARÜNDAJA, sõltub ees-/tagaliinist
-        elif mangija == self.mangijad[1]:
-            if asetused[(6 + 1 - self.nihe) % 6 + 1] in eesliin:
-                lõppasukoht = (self.S*(0.5 + 2.5), self.S*(0.5 + 1))
-            else:
-                lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 7))
-        #ESIMENE TEMPORÜNDAJA, sõltub ees-/tagaliinist
-        elif mangija == self.mangijad[2]:
-            if asetused[(6 + 2 - self.nihe) % 6 + 1] in eesliin:
-                lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 1))
-            else:
-                lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 5.5))
-        #DIAGONAALRÜNDAJA, sõltub ees-/tagaliinist
-        elif mangija == self.mangijad[3]:
-            if asetused[(6 + 3 - self.nihe) % 6 + 1] in eesliin:
-                lõppasukoht = (self.S*(0.5 + 7), self.S*(0.5 + 1))
-            else:
-                lõppasukoht = (self.S*(0.5 + 8), self.S*(0.5 + 5.5))
-        #TEINE NURGARÜNDAJA, sõltub ees-/tagaliinist
-        elif mangija == self.mangijad[4]:
-            if asetused[(6 + 4 - self.nihe) % 6 + 1] in eesliin:
-                lõppasukoht = (self.S*(0.5 + 2.5), self.S*(0.5 + 1))
-            else:
-                lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 7))
-        #TEINE TEMPORÜNDAJA, sõltub ees-/tagaliinist
-        elif mangija == self.mangijad[5]:
-            if asetused[(6 + 5 - self.nihe) % 6 + 1] in eesliin:
-                lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 1))
-            else:
-                lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 5.5))
+
+        indeks = self.mangijad.index(mangija)
+        tsoon = (indeks + 6 - self.nihe) % 6 + 1
+        match indeks:           
+
+            case 0: # sidemängija
+                if tsoon in eesliin:
+                    lõppasukoht = (self.S*(0.5 + 7), self.S*(0.5 + 1))
+                else:
+                    lõppasukoht = (self.S*(0.5 + 8), self.S*(0.5 + 5.5))
+            
+            case 1: # esimene nurgaründaja
+                if tsoon in eesliin:
+                    lõppasukoht = (self.S*(0.5 + 2.5), self.S*(0.5 + 1))
+                else:
+                    lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 7))
+           
+            case 2: # esimene temporündaja
+                if tsoon in eesliin:
+                    lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 1))
+                else:
+                    lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 5.5))
+            
+            case 3: # diagonaalründaja
+                if tsoon in eesliin:
+                    lõppasukoht = (self.S*(0.5 + 7), self.S*(0.5 + 1))
+                else:
+                    lõppasukoht = (self.S*(0.5 + 8), self.S*(0.5 + 5.5))
+            
+            case 4: # teine nurgaründaja
+                if tsoon in eesliin:
+                    lõppasukoht = (self.S*(0.5 + 2.5), self.S*(0.5 + 1))
+                else:
+                    lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 7))
+            
+            case 5: # teine temporündaja
+                if tsoon in eesliin:
+                    lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 1))
+                else:
+                    lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 5.5))
         
         self.selgitused.setPlainText("Esiliin on blokis, tagaliin läheb kaitseasendisse.")
         return lõppasukoht
