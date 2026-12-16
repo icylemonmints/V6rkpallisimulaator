@@ -48,8 +48,6 @@ class PlatsiTegevus(QWidget):
         """Loo plats, joonista mängijad ja kuva need aknas."""
         
         super().__init__()
-        ## OMG NII SAAB KONTROLLIDA FHLISUDFHUID
-        # raise Exception("THIS IS THE FILE I AM EDITING")
         self.S = 50
         self.nihe = 0       # näitab, mitu korda on mängijad võrreldes algse asetusega edasi liikunud
         self.valmisRünnakuks = True       # näitab, kas animatsiooni nupp liigutab mängijad ründeasetusse või blokiasetusse
