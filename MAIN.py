@@ -29,11 +29,11 @@ eesliin = [asetused[4], asetused[3], asetused[2]]
 tagaliin = [asetused[5], asetused[6], asetused[1]]
 
 # vastuvõtu asendid sõltuvalt süsteemi nihkest
-vastuvotu_asendid = [[(8.2, 5.5), (7, 5), (4.5, 2), (1, 3), (2, 6), (4.5, 7)], 
+vastuvotu_asendid = [[(8.2, 5.5), (7, 5), (4.5, 2), (1, 3), (2, 5.8), (4.5, 6.2)], 
                      [(4.8, 2), (7.5, 6), (7, 3), (6, 1), (1.5, 5), (4.2, 7.5)],
-                     [(1.5, 2.8), (4, 7), (6, 6.5), (8, 5), (2, 5), (1, 1)],
-                     [(1, 1), (3, 6.2), (6, 6.5), (8, 5), (2, 4), (1.5, 2.5)],
-                     [(6, 1.5), (1.5, 4), (3, 6.5), (5, 7.2), (7.5, 6), (8, 3)],
+                     [(1, 2.8), (4.5, 6.5), (7.2, 6.2), (8, 3.5), (1.8, 5.5), (0.8, 1)],
+                     [(0.8, 1), (4.2, 6.2), (6.8, 6), (8.2, 4), (1.8, 5), (1.2, 2.5)],
+                     [(6, 1.5), (1.5, 5), (4, 6.2), (6, 7.8), (7.5, 6), (8, 3)],
                      [(7, 2), (1.8, 5.5), (1, 2), (3, 8), (4.5, 6), (7.5, 6)]]
 
 rollid = ["S", "N", "T", "D", "N", "T"]
@@ -279,7 +279,7 @@ class Nupud(QWidget):
         layout.addWidget(self.animeerimisnupp)
         self.setLayout(layout)
 
-class Selgitused(QWidget):
+class Tekstikast(QWidget):
     def __init__(self):
         super().__init__()
         self.stseen = QGraphicsScene()
@@ -314,7 +314,7 @@ class MainWindow(QMainWindow):
         self.valjak = PlatsiTegevus()  
         self.juhtimine = Nupud()
         self.juhtimine.setFixedWidth(275)
-        self.selgitused = Selgitused()
+        self.selgitused = Tekstikast()
         self.selgitused.setFixedWidth(275)
         self.valjak.selgitused = self.selgitused.selgitus
 
