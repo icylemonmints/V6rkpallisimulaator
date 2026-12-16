@@ -46,6 +46,8 @@ class PlatsiTegevus(QWidget):
     """Loob akna, kust on näha väljakut ja mängijaid."""
     
     def __init__(self):
+        """Loo plats, joonista mängijad ja kuva need aknas."""
+        
         super().__init__()
         self.S = 50
         self.nihe = 0       # näitab, mitu korda on mängijad võrreldes algse asetusega edasi liikunud
@@ -75,49 +77,44 @@ class PlatsiTegevus(QWidget):
             mangija = self.joonista_mangija(roll, n)
             self.mangijad.append(mangija)        
 
-        layout = QHBoxLayout()
+        layout = QHBoxLayout(self)
         layout.addWidget(self.view)
-        self.setLayout(layout)
         
     def joonista_mangija(self, roll, positsioon):
-        """Lisab stseeni ringi, mis tähistab mängijat.
-
-        Argumendid:
-        silt -- mängija roll, mis kuvatakse tekstina ringi peale
-        positsioon -- võrkpalli väljaku tsoon, kust mängija alustab
-        """
-        S = 50
-        r = 0.6 * S  # ringi raadius
+        """Lisa stseeni ring, mis tähistab mängijat."""
+        
+        r = 0.6 * self.S  # ringi raadius
         x, y = asetused[positsioon]
 
         ring = QGraphicsEllipseItem(-r, -r, 2*r, 2*r)
         ring.setBrush(QBrush(QColor("#FFFFFF")))
         ring.setPen(QPen(Qt.PenStyle.NoPen))
-        ring.setPos((0.5 + x)*S, (0.5 + y)*S)   # paneb paika mängija (ehk ringi keskpaiga) koordinaadid
+        ring.setPos((0.5 + x)*self.S, (0.5 + y)*self.S)   # paneb paika mängija (ehk ringi keskpaiga) koordinaadid
 
         tekst = QGraphicsSimpleTextItem(roll, ring)     # tekst on ringi alamobjekt, seega käib ringiga kaasas
         tekst.setFont(QFont("Calibri", 20))
         kast = tekst.boundingRect()     # teksti ümber tekib mõtteline ristkülik, muutuja "kast" kirjeldab selle mõõtmeid ja koordinaate ringi suhtes
         tekst.setPos(-kast.width() / 2, -kast.height() / 2)     # seab mõttelise kasti ülemise vasaku nurga koordinaadid nii, et tekst ise jääks ringi keskele
 
-        ring.silt = tekst
+        ring.silt = tekst   # silt on see tekst, mis ringi sees kuvatakse
         self.scene.addItem(ring)
         return ring
 
     def roteeru(self, suund):
-        """Mängijad liiguvad platsil ühe koha võrra edasi või tagasi."""
+        """Liiguta kõik mängijad platsil ühe koha võrra edasi või tagasi."""
+       
         self.nihe = (self.nihe + suund) % 6       # nihe jääb alati vahemikku 0...5
         for i in range(6):
             koht = (i + 6 - self.nihe) % 6 + 1
-            x, y = asetused[koht]        # mängija uuteks koordinaatideks saavad talle eelneva tsooni koordinaadid
+            x, y = asetused[koht]        # mängija uuteks koordinaatideks saavad talle eelneva või järgneva tsooni koordinaadid
             self.mangijad[i].setPos((0.5 + x)*self.S, (0.5 + y)*self.S)
-
             self.kontrolli_libero(i, koht, (5,6))
 
         self.selgitused.setPlainText("Ametlikult asetsevad mängijad väljakul nii, selle põhjal korraldatakse ka nende korraline edasi liikumine platsil.")
 
     def kontrolli_libero(self, i, koht, tsoonid):
-        """Kui tempomängija on vahetunud tagaliinis libero vastu, muudetakse ringi värv ja tekst vastavaks"""
+        """Kui tempomängija on vahetunud tagaliinis libero vastu, muuda vastava ringi värv ja tekst vastavaks."""
+        
         roll = rollid[i]
         if roll == "T" and (koht in tsoonid):
             roll = "L"
@@ -128,7 +125,8 @@ class PlatsiTegevus(QWidget):
         self.mangijad[i].setBrush(QBrush(QColor(varv)))
 
     def vastuvotu_asendisse(self):
-        """Mängijad on servi vastu võttes strateegiliselt õigete kohtade peal, samal ajal lähtudes võrkpalli reeglitest."""
+        """Liiguta mängijad servi vastu võtmiseks strateegiliselt õigete kohtade peale, samal ajal lähtudes võrkpalli reeglitest."""
+        
         koordinaadid = vastuvotu_asendid[self.nihe]
         for i in range(6):
             x, y = koordinaadid[i]
@@ -141,7 +139,7 @@ class PlatsiTegevus(QWidget):
                                     "Iga mängija peab olema õigesti nende mängijate suhtes, kes on selles asetuses temaga külgnevates tsoonides.")
        
     def ründeasetus(self, mangija):
-        """Mängijad liiguvad rünnaku asukohtadesse"""
+        """Liiguta mängijad rünnaku asukohtadesse."""
                
         #sidemängija
         if mangija == self.mangijad[0]:
@@ -181,7 +179,7 @@ class PlatsiTegevus(QWidget):
         return lõppasukoht
 
     def blokiasetus(self, mangija):
-        """Mängijad liiguvad kaitse asukohtadesse"""
+        """Liiguta mängijad kaitse asukohtadesse."""
                    
         #sidemängija, sõltub ees-/tagaliinist
         if mangija == self.mangijad[0]:
@@ -224,8 +222,11 @@ class PlatsiTegevus(QWidget):
         return lõppasukoht
     
     def animatsiooni_näitamine(self):
+        """Tee mängijate liikumised rünnakusse ja blokki sujuvaks."""
+
         self.animatsioonid = QParallelAnimationGroup(self)
         valmisRünnakuks = self.valmisRünnakuks
+        
         for mangija in self.mangijad:
             self.animatsioon = QVariantAnimation(self)
             if valmisRünnakuks:
@@ -237,15 +238,16 @@ class PlatsiTegevus(QWidget):
             self.animatsioon.setDuration(2000)
             self.animatsioonid.addAnimation(self.animatsioon)
             self.animatsioon.valueChanged.connect(lambda pos, m=mangija: m.setPos(pos))
+        
         self.animatsioonid.start()
-
         self.valmisRünnakuks = not self.valmisRünnakuks
         
 class Nupud(QWidget):
-    """Loob akna juhtnuppude näitamiseks.
-    
-    Juhtnupud on signaalidega ühendatud RectangleWidget klassis asuvate meetoditega.
     """
+    Loob akna juhtnuppude näitamiseks.
+    Juhtnupud on signaalidega ühendatud PlatsiTegevus klassis asuvate meetoditega.
+    """
+    
     edasi = Signal()
     tagasi = Signal()
     vastuvõttu = Signal()
@@ -273,13 +275,14 @@ class Nupud(QWidget):
         roteerumised = QHBoxLayout()
         roteerumised.addWidget(self.roteeru_tagasi)
         roteerumised.addWidget(self.roteeru_edasi)
-        layout = QVBoxLayout()
+        layout = QVBoxLayout(self)
         layout.addLayout(roteerumised)
         layout.addWidget(self.vastuvõtunupp)
         layout.addWidget(self.animeerimisnupp)
-        self.setLayout(layout)
 
 class Tekstikast(QWidget):
+    """Loob tekstikasti, kus on selgitused, mis kirjeldavad sel hetkel platsil toimuvat."""
+    
     def __init__(self):
         super().__init__()
         self.stseen = QGraphicsScene()
@@ -292,11 +295,11 @@ class Tekstikast(QWidget):
         kast.setBrush(QBrush(QColor("#FFCEAD")))
         kast.setPen(QPen(Qt.PenStyle.NoPen))
                             
-        self.selgitus = QGraphicsTextItem()     # luuakse teksti sisaldav objekt
+        self.selgitus = QGraphicsTextItem()
         self.selgitus.setPlainText("Ametlikult asetsevad mängijad väljakul nii, selle põhjal korraldatakse ka nende korraline edasi liikumine platsil.")       
         self.selgitus.setTextWidth(200)
 
-        self.selgitus.setPos(13,11)     # väärtustatakse koordinaadid, kuhu ta ilmuks
+        self.selgitus.setPos(13,11)     
 
         self.stseen.addItem(kast)
         self.stseen.addItem(self.selgitus)
@@ -339,12 +342,15 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(näidatav_widget)
 
     def sissejuhatus(self):
-        """Tervituskast mudeli avamisel"""
+        """Kuvab programmi kasutamise juhised, kui rakendus käivitatakse."""
+        
         tekstikast = QMessageBox(self)
         tekstikast.setWindowTitle("Tervitus")
         tekstikast.setText("Heii!!\n\n" \
                             "Siin on võrkpallimängu mudel, mida saad õpieesmärkidel kasutada.\n\n" \
-                            "Saad nuppudega soovitud vastuvõtu asetusi vaadata ning 'liigu edasi' nupuga sealt rünnakut ja blokki vaadata.")
+                            "'Rotatsiooni' nuppudega saad asetust liigutada.\n" \
+                            "'Vastuvõtu asendisse' nupp paigutab mängijad servi vastuvõtu jaoks sobivasse kohta.\n" \
+                            "'Liigu edasi' nupp näitab liikumist rünnakusse ja sealt edasi blokki.")
         varvid = QPalette()
         varvid.setColor(QPalette.Window, QColor("#3B1900"))
         varvid.setColor(QPalette.WindowText, QColor("#FFFFFF"))
@@ -353,6 +359,7 @@ class MainWindow(QMainWindow):
 
 def main():
     """Põhiprogramm, mis käivitab rakenduse."""
+    
     app = QApplication(sys.argv)
     app.setFont(QFont("Calibri"))
     window = MainWindow()
