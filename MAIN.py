@@ -42,7 +42,7 @@ rollid = ["S", "N", "T", "D", "N", "T"]
 # T - temporündaja
 # D - diagonaalründaja
 
-class RectangleWidget(QWidget):
+class PlatsiTegevus(QWidget):
     """Loob akna, kust on näha väljakut ja mängijaid."""
     
     def __init__(self):
@@ -241,7 +241,7 @@ class RectangleWidget(QWidget):
 
         self.valmisRünnakuks = not self.valmisRünnakuks
         
-class controls(QWidget):
+class Nupud(QWidget):
     """Loob akna juhtnuppude näitamiseks.
     
     Juhtnupud on signaalidega ühendatud RectangleWidget klassis asuvate meetoditega.
@@ -294,7 +294,6 @@ class Selgitused(QWidget):
                             
         self.selgitus = QGraphicsTextItem()     # luuakse teksti sisaldav objekt
         self.selgitus.setPlainText("Ametlikult asetsevad mängijad väljakul nii, selle põhjal korraldatakse ka nende korraline edasi liikumine platsil.")       
-        self.selgitus.setDefaultTextColor(QColor("black"))
         self.selgitus.setTextWidth(200)
 
         self.selgitus.setPos(13,11)     # väärtustatakse koordinaadid, kuhu ta ilmuks
@@ -312,8 +311,8 @@ class MainWindow(QMainWindow):
         self.setWindowTitle("Võrkpallirotatsioonide simulaator")
         self.setPalette(QPalette(QColor("#FFFFFF")))
 
-        self.valjak = RectangleWidget()  
-        self.juhtimine = controls()
+        self.valjak = PlatsiTegevus()  
+        self.juhtimine = Nupud()
         self.juhtimine.setFixedWidth(275)
         self.selgitused = Selgitused()
         self.selgitused.setFixedWidth(275)
