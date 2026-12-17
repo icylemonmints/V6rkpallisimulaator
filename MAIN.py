@@ -151,7 +151,10 @@ class PlatsiTegevus(QWidget):
             
             case 1:  # esimene nurgaründaja
                 if tsoon in eesliin:
-                    lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 3))
+                    if tsoon == 2:
+                        lõppasukoht = (self.S*(0.5 + 8.4), self.S*(0.5 + 3))
+                    else:    
+                        lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 3))
                 else:
                     lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 7))
 
@@ -163,13 +166,19 @@ class PlatsiTegevus(QWidget):
         
             case 3:  # diagoonalründaja
                 if tsoon in eesliin:
-                    lõppasukoht = (self.S*(0.5 + 8.4), self.S*(0.5 + 3))
+                    if tsoon == 4:
+                        lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 3))
+                    else:
+                        lõppasukoht = (self.S*(0.5 + 8.4), self.S*(0.5 + 3))
                 else:
                     lõppasukoht = (self.S*(0.5 + 8.4), self.S*(0.5 + 4.5))
         
             case 4: # teine nurgaründaja
                 if tsoon in eesliin:
-                    lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 3))
+                    if tsoon == 2:
+                        lõppasukoht = (self.S*(0.5 + 8.4), self.S*(0.5 + 3))
+                    else:
+                        lõppasukoht = (self.S*(0.5 + 1), self.S*(0.5 + 3))
                 else:
                     lõppasukoht = (self.S*(0.5 + 4.5), self.S*(0.5 + 8))
         
